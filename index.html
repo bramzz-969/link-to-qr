@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <style>
+        /* CSS Styling - Tema Sleek Dark / Maskulin */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #00f3ff;
+            --primary-hover: #00c3cc;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: var(--text-main);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        #downloadBtn {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            display: none; /* Disembunyikan sampai QR dibuat */
+        }
+
+        #downloadBtn:hover {
+            background-color: var(--primary);
+            color: #000;
+        }
+
+        .qr-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            min-height: 250px;
+            display: none; /* Disembunyikan sampai ada hasil */
+        }
+
+        /* --- Style Profil Developer --- */
+        .creator-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .creator-section:hover {
+            transform: scale(1.02);
+        }
+
+        .creator-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            /* Menggunakan gambar avatar cowo keren dari Unsplash */
+            background-image: url('pp.png');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+        }
+
+        .creator-info h3 {
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .creator-info p {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Link to QR</h1>
+        
+        <div class="input-group">
+            <label for="urlInput">MASUKKAN LINK / URL</label>
+            <input type="url" id="urlInput" placeholder="https://contoh.com" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label for="qrStyle">BENTUK QR CODE</label>
+            <select id="qrStyle">
+                <option value="square">Kotak (Klasik)</option>
+                <option value="dots">Bulat (Modern)</option>
+            </select>
+        </div>
+
+        <button id="generateBtn">Buat QR Code</button>
+
+        <div class="qr-wrapper" id="qrContainer">
+            </div>
+
+        <button id="downloadBtn">Download QR</button>
+
+        <div class="creator-section">
+            <div class="creator-avatar"></div>
+            <div class="creator-info">
+                <h3>Created by Bramz</h3>
+                <p>Developer and Creator</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Konfigurasi dasar library QR Code
+        const qrCode = new QRCodeStyling({
+            width: 250,
+            height: 250,
+            data: "https://",
+            margin: 0,
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 10
+            },
+            dotsOptions: {
+                color: "#0f172a", // Warna QR code (Gelap agar kontras di background putih)
+                type: "square" // Default awal
+            },
+            backgroundOptions: {
+                color: "#ffffff",
+            },
+            cornersSquareOptions: {
+                color: "#0f172a",
+                type: "square"
+            }
+        });
+
+        // Elemen DOM
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const urlInput = document.getElementById('urlInput');
+        const qrStyle = document.getElementById('qrStyle');
+        const qrContainer = document.getElementById('qrContainer');
+
+        // Event saat tombol "Buat" di klik
+        generateBtn.addEventListener('click', () => {
+            const link = urlInput.value.trim();
+            const style = qrStyle.value; // 'square' atau 'dots'
+
+            if (!link) {
+                alert("Bro, masukin linknya dulu ya!");
+                return;
+            }
+
+            // Atur style sudut (corners) biar matching sama isinya
+            const cornerStyle = style === 'dots' ? 'extra-rounded' : 'square';
+
+            // Update QR Code dengan data dan style baru
+            qrCode.update({
+                data: link,
+                dotsOptions: {
+                    type: style
+                },
+                cornersSquareOptions: {
+                    type: cornerStyle
+                }
+            });
+
+            // Tampilkan container dan gambar QR
+            qrContainer.style.display = 'flex';
+            qrContainer.innerHTML = ''; // Bersihkan canvas sebelumnya jika ada
+            qrCode.append(qrContainer);
+            
+            // Munculkan tombol download
+            downloadBtn.style.display = 'block';
+        });
+
+        // Event saat tombol "Download" di klik
+        downloadBtn.addEventListener('click', () => {
+            qrCode.download({ name: "My-QRCode", extension: "png" });
+        });
+    </script>
+</body>
+</html>
